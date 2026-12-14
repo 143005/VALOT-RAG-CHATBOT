@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>VALOT(발로란트 전략 & VCT 분석 챗봇)</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', Arial, sans-serif;
+            width: 720px;
+            margin: 50px auto;
+            background-color: #0f1923;
+            color: #ece8e1;
+        }
+        h1 {
+            margin-bottom: 8px;
+            color: #ff4655;
+        }
+        .subtitle {
+            margin-top: 0;
+            margin-bottom: 24px;
+            color: #9aa5b1;
+            font-size: 14px;
+        }
+        .sample-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .sample-btn {
+            background-color: #1f2731;
+            color: #ece8e1;
+            border: 1px solid #38434f;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .sample-btn:hover {
+            border-color: #ff4655;
+            color: #ff4655;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        #question-input {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #1f2731;
+            color: #ece8e1;
+            border: 1px solid #38434f;
+            border-radius: 4px;
+        }
+        #send-button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #ff4655;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+        }
+        #send-button:disabled {
+            background-color: #5a2a31;
+            cursor: not-allowed;
+        }
+        #status{
+            margin-top: 18px;
+            font-size: 14px;
+            color: #9aa5b1;
+        }
+        #answer{
+            min-height: 120px;
+            margin-top: 10px;
+            padding: 20px;
+            background-color: #1f2731;
+            border-left: 4px solid #ff4655;
+            border-radius: 4px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <!--! 서비스 타이틀 및 설명 문구 변경 -->
+    <h1>VALOT(VALORANT 전략 & VCT 분석 챗봇)</h1>
+    <p class="subtitle">공식 패치노트(12.07~13.11) 및 Valorant Champions 2026, Red Bull Home Ground 2026 경기·맵 통계 기반 RAG 챗봇</p>
+
+    <!--! 실제 수집한 JSON 데이터로 바로 검증해 볼 수 있는 추천 질문 버튼 추가 -->
+    <div class="sample-area">
+        <button class="sample-btn" data-question="13.11 패치에서 워든(Warden)이 어떻게 상향되었나요?">13.11 워든 상향 내역</button>
+        <button class="sample-btn" data-question="13.10 패치에서 감시자 요원들의 스킬 재사용 대기시간 변경점을 알려주세요.">13.10 감시자 패치</button>
+        <button class="sample-btn" data-question="Valorant Champions 2026 결승전(Grand Final) 결과와 맵별 스코어를 알려주세요.">챔피언스 2026 결승 결과</button>
+        <button class="sample-btn" data-question="Valorant Champions 2026 어센트(Ascent) 맵의 공수 승률과 주요 요원 픽률은 어떻게 되나요?">챔피언스 2026 어센트 메타</button>
+    </div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="question-input"
+            placeholder="패치노트 변경점이나 VCT 대회 기록을 질문하세요. (예: 13.09 신규 요원 허시 스킬 설명해줘)"
+        >
+        <button id="send-button">
+            질문 전송
+        </button>
+    </div>
+    <p id="status"></p>
+    <div id="answer">
+        위 추천 질문을 클릭하거나 궁금한 발로란트 패치·VCT 대회 정보를 입력해 보세요.
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
